@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>NimbusLab · Compute console</title>
+  <link rel="stylesheet" href="/style.css" />
+  <header>
+    <div>
+      <strong><b class="logo">◈</b> NimbusLab</strong
+      ><span id="who">Cloud computing lab</span
+      ><button hidden id="exit">Sign out</button>
+    </div>
+  </header>
+  <main>
+    <section id="gate">
+      <div>
+        <small>ABES / CLOUD COMPUTING</small>
+        <h1>Your virtual <br />machine lab.</h1>
+        <p>
+          Launch a lab machine, follow its resource usage and see what each
+          running hour costs.
+        </p>
+        <svg
+          viewBox="0 0 440 132"
+          role="img"
+          aria-label="Four connected lab servers"
+        >
+          <defs>
+            <g id="rack" stroke="#83a1ca" fill="#fff">
+              <rect width="89" height="60" rx="9" />
+              <path d="M1 20H88M1 40H88M44 60V81" />
+              <path
+                stroke-width="4"
+                stroke="#415dd5"
+                d="M10 10h30M10 30h30M10 50h30"
+              />
+              <path
+                stroke-width="5"
+                stroke="#0aa58b"
+                d="M73 10h5M73 30h5M73 50h5"
+              />
+            </g>
+          </defs>
+          <path d="M49 96H379M215 96v24" stroke="#83a1ca" fill="none" />
+          <use href="#rack" x="5" y="15" />
+          <use href="#rack" x="115" y="15" />
+          <use href="#rack" x="225" y="15" />
+          <use href="#rack" x="335" y="15" />
+          <circle cx="215" cy="120" r="7" fill="#415dd5" />
+        </svg>
+      </div>
+      <form class="card" id="login">
+        <h2 id="title">Sign in</h2>
+        <label hidden id="nameLabel"
+          >Full name<input id="person" maxlength="100"
+        /></label>
+        <label
+          >Email<input type="email" id="email" required autocomplete="username"
+        /></label>
+        <label
+          >Password<input
+            type="password"
+            id="pw"
+            required
+            minlength="8"
+            autocomplete="current-password"
+        /></label>
+        <button class="primary" id="submit">Sign in</button
+        ><button type="button" id="toggle">Create a tenant account</button>
+      </form>
+    </section>
+    <section hidden id="desk">
+      <div class="row">
+        <div>
+          <small id="role"></small>
+          <h1>Compute overview</h1>
+        </div>
+        <button id="refresh">Refresh</button>
+      </div>
+      <div id="summary"></div>
+      <nav id="tabs"></nav>
+      <div id="view"></div>
+    </section>
+    <p id="notice" role="status"></p>
+    <footer>
+      NimbusLab &nbsp; / &nbsp; Simulated infrastructure · No real charges
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</html>

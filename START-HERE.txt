@@ -1,0 +1,22 @@
+NIMBUSLAB  /  RAUNAK MISHRA  /  WINDOWS
+
+1. Stop the older local server with Ctrl+C. Extract the entire ZIP into a NEW directory. Open the directory that contains server.js in VS Code. Keep any older working copy as a backup.
+
+2. Use START.cmd in the extracted project. Windows may hide .cmd and show START as a Windows Command Script. Node.js 24, npm and internet access are required. The first launch uses npm ci to install the locked dependencies. Do not run this from inside the ZIP.
+
+3. If .env is missing, copy the pooled postgresql:// connection string from Neon > nimbuslab-raunak > production > Connect > Copy snippet. Use only Raunak's database. Paste it in the START window at the hidden prompt and press Enter. Pasting will not display characters. The launcher creates a private .env and generates a random JWT_SECRET. The .env.example file is a blank template. Do not send connection details in chat.
+
+4. Existing Neon data: setup adds missing database tables and seeds only missing defaults. It retains all existing accounts and password hashes. Use the original app email and password (without quote marks). It does not require the old .env or old signing key. With a new JWT secret sign in again. If the connection URL was mistakenly entered, edit only DATABASE_URL in the new .env and retry.
+
+   Fresh database only: if prompted, add ADMIN_EMAIL and ADMIN_PASSWORD to .env. Use a unique 12–72 character ASCII password. Run START.cmd again. A tenant can register in the UI. Setting ADMIN_PASSWORD does not reset an existing account.
+
+5. Keep the terminal open. Go to http://localhost:3000 and http://localhost:3000/health. Before reconnecting to Git, the local commit may read "local". Press Ctrl+C to stop the local server. To restart after setup, run npm.cmd start.
+
+6. Restoring Git history in a new directory is optional for local use. Run RECONNECT.cmd and paste Raunak’s own HTTPS URL from GitHub > nimbuslab-raunak > Code. It retrieves main into a temporary clone and copies Git metadata only. It does not push or replace project files. If the original folder still has .git, you can instead copy the contents of the ZIP into a backup of the existing checkout. Do not run both methods. Never use force push.
+
+7. Review changes and authorship before submission. Check the actual account owner, README links, cost and assistance declaration. Use git status --short and git check-ignore .env before staging. Do not publish secrets. Set newly rotated DATABASE_URL and JWT_SECRET in Vercel. Previously exposed credentials should be replaced before public use, including app passwords in the database. The launcher never resets existing passwords.
+
+Troubleshooting
+- Port 3000 in use: stop the earlier node server on the other terminal.
+- If START.cmd is blocked, use VS Code PowerShell in this folder. Run npm.cmd ci, then create .env with your own DATABASE_URL line, then npm.cmd run setup and npm.cmd start.
+- The source is complete for this dashboard. Third-party packages install from package-lock.json. Neon records and private configuration are external. No live deployment, form submission or video is included.

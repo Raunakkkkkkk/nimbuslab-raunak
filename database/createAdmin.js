@@ -1,41 +1,24 @@
-require("dotenv").config();
-
-const db = require("../config/db");
-const bcrypt = require("bcryptjs");
-
-async function createAdmin() {
-    try {
-        const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-        const password = process.env.ADMIN_PASSWORD;
-
-        if (!email || !password || password.length < 12 ||
-            Buffer.byteLength(password) > 72) {
-            throw new Error("Check admin credentials in .env");
-        }
-
-        const hashedPassword = await bcrypt.hash(password, 12);
-
-        const result = await db.query(
-            `INSERT INTO users
-            (name, email, password_hash, role)
-            VALUES ($1, $2, $3, 'admin')
-            ON CONFLICT (email) DO NOTHING
-            RETURNING id, name, role`,
-            ["Raunak Mishra", email, hashedPassword]
-        );
-
-        if (result.rows.length) {
-            console.log("Admin account created successfully");
-        } else {
-            console.log("Email already exists. No changes made.");
-        }
-
-    } catch (error) {
-        console.error(error.message);
-        process.exitCode = 1;
-    } finally {
-        await db.end();
-    }
+const bcrypt = require('bcryptjs')
+module.exports = async function ensureAdmin(client) {
+  if (
+    (await client.query("SELECT id FROM users WHERE role='admin' LIMIT 1")).rows
+      .length
+  )
+    return false
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase()
+  const password = process.env.ADMIN_PASSWORD
+  if (
+    !email ||
+    !password ||
+    password.length < 12 ||
+    Buffer.byteLength(password) > 72
+  )
+    throw Error(
+      'Fresh database: set ADMIN_EMAIL and ADMIN_PASSWORD (12-72 ASCII characters) in .env and retry.',
+    )
+  await client.query(
+    "INSERT INTO users(name,email,password_hash,role) VALUES($1,$2,$3,'admin')",
+    ['Raunak Mishra', email, await bcrypt.hash(password, 12)],
+  )
+  return true
 }
-
-createAdmin();

@@ -1,20 +1,16 @@
-require("dotenv").config();
-
-const { Pool } = require("pg");
-
-if (!process.env.DATABASE_URL) {
-    throw new Error("DATABASE_URL is missing");
-}
-
+require('dotenv').config({ quiet: true })
+const { Pool } = require('pg')
+if (!process.env.DATABASE_URL || !process.env.JWT_SECRET)
+  throw Error('Missing configuration. Run npm run setup in the project folder.')
+const connectionString = process.env.DATABASE_URL.replace(
+  /sslmode=require(?=&|$)/,
+  'sslmode=verify-full',
+)
 const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
-    max: 5,
-    idleTimeoutMillis: 10000,
-    connectionTimeoutMillis: 10000
-});
-
-pool.on("error", (error) => {
-    console.error("Database error:", error.code);
-});
-
-module.exports = pool;
+  connectionString,
+  max: 5,
+  connectionTimeoutMillis: 15000,
+  idleTimeoutMillis: 10000,
+})
+pool.on('error', (err) => console.error('Database pool error', err.code))
+module.exports = pool
