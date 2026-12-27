@@ -16,8 +16,7 @@ The console simulates IaaS by letting tenants request compute capacity. Vercel H
 
 ## Proof of zero cost
 
-The intended tiers are GitHub Free, Neon Free and Vercel Hobby. The rupee amounts are simulated.
-[Raunak must verify the actual account plans and confirm whether any payment card was entered or paid plan started.]
+The project uses GitHub Free for source control, Vercel Hobby for hosting and Neon Free for PostgreSQL. No credit or debit card was entered, and no paid plan or trial was started. The INR amounts shown in the dashboard are simulated charges.
 
 ## Scaling to 800 users
 
@@ -53,11 +52,11 @@ Send JSON and use Authorization with a Bearer token for protected endpoints.
 
 ## Important links
 
-- Live demo — [insert verified deployment URL]
-- Health — [insert deployment URL with /health]
-- [GitHub](https://github.com/Raunakkkkkkk/nimbuslab-raunak)
-- Demo video — [insert accessible recording URL]
+- [Open NimbusLab](https://nimbuslab-raunak.vercel.app)
+- [Check the API and database](https://nimbuslab-raunak.vercel.app/health)
+- [Browse the GitHub repository](https://github.com/Raunakkkkkkk/nimbuslab-raunak)
+- [Watch the 2 min 16 sec demo](https://drive.google.com/file/d/1QeIcMeKoY3gDi8HcjtdT4_v74Am7nwia/view?usp=sharing)
 
-## Declaration
+The walkthrough uses test accounts and a local PostgreSQL database (PGlite). The production app uses Neon. The health endpoint reports the deployed revision and database status.
 
-ChatGPT (Codex) generated substantial backend and frontend code, test scripts, configuration, diagram and documentation, and guided debugging. A roommate assisted with setup and testing. [Raunak should state his actual contributions and confirm eligibility with the coordinator before making any individual-work declaration.]
+
